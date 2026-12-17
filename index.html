@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seasons 24 · Booking Calendar</title>
 <meta name="claude:search" content="A shared booking calendar for a banquet group with several locations. Each day shows which locations have events; tapping a day lists the bookings with guests, package and rate. A team can add and edit bookings together. Plain white month calendar with a purple header, like a reservation diary.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seasons Banquets">
+<meta property="og:title" content="Seasons Banquets">
+<meta property="og:description" content="Your invitation and event help, in one place">
+<meta property="og:image" content="https://shoonyaorigins.com/seasons24-booking-demo/og/default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://shoonyaorigins.com/seasons24-booking-demo/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <style>
 :root{--plum:#6e2559;--plum-dark:#4b193d;--cream:#f8f5f1;--ink:#333;--mute:#7a7076;--line:#e7e2e4;--gold:#c9a23a;--bad:#a12b2b;--ok:#2f6b3f}
@@ -343,7 +351,7 @@ $('clr').onclick=function(){var b=$('clr');if(b.dataset.a!=='1'){b.dataset.a='1'
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=$('root');if(r.firstChild)r.textContent='';else if(sel){sel=null;render()}}});
 try{if(self.claude&&self.claude.hot&&self.claude.hot.snapshot)self.claude.hot.snapshot(function(){return {m:k(month),s:sel,f:filt}})}catch(e){}
 /* ===== invitations, guest app, requests, reviews, enquiries ===== */
-var SHARE_BASE=(location.href||'').split('#')[0];
+var SHARE_BASE=(location.href||'').split('#')[0].replace(/i\/[a-z0-9]+\/?$/,'');var STATIC_INV={sakshi2027:1,ananya2026:1,tanvi2027:1};
 var STORE={android:'',ios:''};
 var PHONE='+91 8888999980';
 var ADDR={dhanori:'Dhanori City Center, 7th floor, Dhanori, Pune',akurdi:'Gems Crystal, Plot no 92, Chinchwad – Akurdi Link Road, Old Pune–Mumbai Highway, above Pantaloons, 3rd and 4th floor, Pimpri-Chinchwad',yamuna:'Durga Chowk, Yamuna Nagar, Nigdi, Pimpri-Chinchwad',wagholi:'Landmark 24, opposite Wagheshwar Temple, Wagholi Road, Pune',chikhali:''};
@@ -472,13 +480,15 @@ function openInvite(b){
   var sty=h('select');[['ivory','Ivory and gold'],['plum','Plum'],['rose','Rose']].forEach(function(s){sty.appendChild(h('option',{value:s[0],text:s[1],selected:s[0]===d.style}))});
   var out=h('div'),er=h('div',{class:'er'});
   function close(){root.textContent=''}
-  function link(){return SHARE_BASE+'#i-'+d.code}
+  function link(){return (STATIC_INV[d.code]&&/\/$/.test(SHARE_BASE))?SHARE_BASE+'i/'+d.code+'/':SHARE_BASE+'#i-'+d.code}
+  function waText(){var hh=(hosts.value||d.hosts||'').trim();return 'You are warmly invited'+(hh?' to '+hh+'\'s '+(b.type||'celebration').toLowerCase():'')+' on '+longDate(b.date)+' at Seasons Banquets, '+loc(b.location).name+'.\nOpen your invitation: '+link()}
   function showLink(){
     out.textContent='';
     var inp=h('input',{value:link(),readonly:true,onclick:function(){this.select()}});
     var cp=h('button',{class:'btn',onclick:function(){try{navigator.clipboard.writeText(link()).then(function(){cp.textContent='Copied'}).catch(function(){inp.select()})}catch(e){inp.select()}}},'Copy');
     out.appendChild(h('div',{class:'f',style:'margin-top:14px'},h('label',{text:'Invitation link'}),h('div',{class:'lr'},inp,cp)));
-    out.appendChild(h('p',{class:'sm',text:'Send this link to your guests by WhatsApp or message.'}));
+    out.appendChild(h('a',{class:'btn main',href:'https://wa.me/?text='+encodeURIComponent(waText()),target:'_blank',rel:'noopener',style:'display:inline-block;margin:6px 8px 6px 0',text:'Send on WhatsApp'}));
+    out.appendChild(h('p',{class:'sm',text:'WhatsApp opens with the invitation message and link ready. Choose who to send it to.'}));
     out.appendChild(h('button',{class:'btn',onclick:function(){close();G.preview=true;G.stage='land';G.tab='inv';G.card='greet';G.inv=C.invites.get(d.code)||Object.assign({},d,{hosts:hosts.value,greeting:greet.value,message:msg.value,style:sty.value,type:b.type,date:b.date,start:b.start,end:b.end,location:b.location,hall:b.hall||''});location.hash='#i-'+d.code;if(location.hash==='#i-'+d.code){readHash();render()}}},'Preview as guest'));
   }
   var save=h('button',{class:'btn main',onclick:function(){
