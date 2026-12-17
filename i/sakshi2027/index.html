@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sakshi & Rohan invite you to their wedding</title>
+<title>Sakshi &amp; Rohan invite you to their wedding</title>
 <meta name="claude:search" content="A shared booking calendar for a banquet group with several locations. Each day shows which locations have events; tapping a day lists the bookings with guests, package and rate. A team can add and edit bookings together. Plain white month calendar with a purple header, like a reservation diary.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seasons Banquets">
-<meta property="og:title" content="Sakshi & Rohan invite you to their wedding">
+<meta property="og:title" content="Sakshi &amp; Rohan invite you to their wedding">
 <meta property="og:description" content="Tuesday, 2 February 2027 at Seasons Banquets, Dhanori. Open your invitation.">
 <meta property="og:image" content="https://shoonyaorigins.com/seasons24-booking-demo/og/sakshi2027.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -150,6 +150,11 @@ select.loc{border:1px solid var(--line);background:#fff;padding:6px 10px;border-
 .ccard .big{font-size:19px;line-height:28px;font-weight:500}
 .ccard .sm{color:inherit;opacity:.75}
 .ccard .dv{width:44px;height:2px;background:#c9a23a;margin:16px auto}
+.venue{margin-top:22px}
+.btn{text-decoration:none}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0}
+.gal img{height:170px;width:auto;flex:none;scroll-snap-align:start}
+.mapf{width:100%;height:260px;border:0;margin:10px 0;background:#f3eee9}
 .stars{display:flex;gap:4px;margin:10px 0 2px}
 .stars button{background:none;border:0;font-size:34px;line-height:40px;color:#c9a23a;padding:0 4px}
 .okm{color:var(--ok);font-size:15px;margin-top:10px}
@@ -556,14 +561,26 @@ function renderGuest(){
   [['inv','Invitation'],['help','Help'],['review','Review'],['book','Book with us']].forEach(function(x){nav.appendChild(h('button',{class:G.tab===x[0]?'on':'',onclick:function(){G.tab=x[0];render()}},x[1]))});
   g.appendChild(nav);
 }
+var IMG_BASE='https://www.seasonsbanquets.in/recovered/';
+var PHOTOS={akurdi:['26e319e6af-Seasons-Banquets-8-Akurdi-768x513.jpg','ff8d94041f-Akurdi-1-768x512.jpeg','85c94148d4-Akurdi-2-1-768x512.jpeg','a2079f5fae-Akurdi-3-1-768x512.jpeg','6d863b4bc9-Seasons-Banquets-18-768x512.jpg'],chikhali:['94bef6c175-IMG_2191-chikhali-768x512.jpg','0929f3418c-chikhali-2-768x512.jpg','de2fbba7a3-chikhali-1-768x512.jpg','bc34de0bee-chikhali-3-2-768x512.jpg','5aa19a4cd0-chikhali-2-768x512.jpeg','90a8bd580e-chikhali-1-768x512.jpeg'],wagholi:['36a275f5cf-wagholi-3-768x512.jpg','dbb8c8ec00-wagholi-5-768x512.jpg','65043a246f-wagholi-1-768x512.jpg']};
+function venueBlock(inv){
+  var nameL=loc(inv.location).name,q='Seasons Banquets '+nameL+' '+(ADDR[inv.location]||'');
+  var box=h('div',{class:'venue'});
+  box.appendChild(h('h2',{class:'gh2',text:'Seasons Banquets, '+nameL}));
+
+  var ph=PHOTOS[inv.location]||[];
+  if(ph.length){var gal=h('div',{class:'gal'});ph.forEach(function(f,i){gal.appendChild(h('img',{src:IMG_BASE+f,alt:'Seasons Banquets '+nameL+' photo '+(i+1),loading:'lazy',onerror:function(){this.style.display='none'}}))});box.appendChild(gal)}
+  box.appendChild(h('iframe',{class:'mapf',title:'Map of Seasons Banquets '+nameL,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed'}));
+  box.appendChild(h('p',{class:'ctr'},h('a',{class:'btn main',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),target:'_blank',rel:'noopener',style:'display:inline-block',text:'Open in Google Maps'})));
+  return box;
+}
 function invTab(b,inv){
   var seg=h('div',{class:'seg'});
   [['greet','Greeting'],['invite','Invitation']].forEach(function(x){seg.appendChild(h('button',{class:G.card===x[0]?'on':'',onclick:function(){G.card=x[0];render()}},x[1]))});
   b.appendChild(seg);
   b.appendChild(card(inv,G.card));
   if(G.card==='invite'){
-    var q='Seasons Banquets '+loc(inv.location).name+' '+(ADDR[inv.location]||'');
-    b.appendChild(h('p',{class:'ctr'},h('a',{href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),target:'_blank',rel:'noopener',text:'Get directions'})));
+    b.appendChild(venueBlock(inv));
   }else{
     b.appendChild(h('p',{class:'ctr sm',text:'Tap Invitation above for the event details.'}));
   }
