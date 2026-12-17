@@ -343,7 +343,7 @@ $('clr').onclick=function(){var b=$('clr');if(b.dataset.a!=='1'){b.dataset.a='1'
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=$('root');if(r.firstChild)r.textContent='';else if(sel){sel=null;render()}}});
 try{if(self.claude&&self.claude.hot&&self.claude.hot.snapshot)self.claude.hot.snapshot(function(){return {m:k(month),s:sel,f:filt}})}catch(e){}
 /* ===== invitations, guest app, requests, reviews, enquiries ===== */
-var SHARE_BASE='https://claude.ai/artifact/CQsRew8pia4xoix7aTk4Bw';
+var SHARE_BASE=(location.href||'').split('#')[0];
 var STORE={android:'',ios:''};
 var PHONE='+91 8888999980';
 var ADDR={dhanori:'Dhanori City Center, 7th floor, Dhanori, Pune',akurdi:'Gems Crystal, Plot no 92, Chinchwad – Akurdi Link Road, Old Pune–Mumbai Highway, above Pantaloons, 3rd and 4th floor, Pimpri-Chinchwad',yamuna:'Durga Chowk, Yamuna Nagar, Nigdi, Pimpri-Chinchwad',wagholi:'Landmark 24, opposite Wagheshwar Temple, Wagholi Road, Pune',chikhali:''};
